@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+SERVICE_NAME="web_service.service"
+
+systemctl status "$SERVICE_NAME" --no-pager || true

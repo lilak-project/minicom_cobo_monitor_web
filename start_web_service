@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+SERVICE_NAME="web_service.service"
+
+chmod +x "$ROOT_DIR/cobo_rate_logger.py"
+chmod +x "$ROOT_DIR/cobo_web_monitor.py"
+chmod +x "$ROOT_DIR/web_service.py"
+sudo systemctl disable --now cobo-rate-logger.service cobo-web-monitor.service 2>/dev/null || true
+sudo cp "$ROOT_DIR/$SERVICE_NAME" "/etc/systemd/system/$SERVICE_NAME"
+sudo systemctl daemon-reload
+sudo systemctl enable --now "$SERVICE_NAME"
+systemctl status "$SERVICE_NAME" --no-pager
+echo
+echo "Web monitor: http://192.168.1.102:8090"
